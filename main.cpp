@@ -40,6 +40,32 @@ void displayTasks(Node* head) {
         current = current->next;
     }
 }
+
+void removeTask(Node*& head, int id) {
+    Node* current = head;
+    Node* previous = nullptr;
+
+    while (current != nullptr) {
+        if (current->task->getId() == id) {
+            if (previous == nullptr) {
+                head = current->next;
+            } else {
+                previous->next = current->next;
+            }
+
+            delete current->task;
+            delete current;
+
+            cout << "Task removed successfully." << endl;
+            return;
+        }
+
+        previous = current;
+        current = current->next;
+    }
+
+    cout << "Task not found." << endl;
+}
 int main() {
     Node* head = nullptr;
 
@@ -81,8 +107,8 @@ int main() {
     addTask(head, new Task(19, "Reading Assignment", "English", "2026-12-13", 3, 1.0, false));
 
     addTask(head, new Task(20, "Grammar Practice", "English", "2026-12-14", 2, 1.0, false)); 
-    
 
+    removeTask(head, 5);
     displayTasks(head);
 
     // Clean up memory
