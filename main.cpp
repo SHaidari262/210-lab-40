@@ -24,6 +24,22 @@ void addTask(Node*& head, Task* task) {
         current->next = newNode;
     }
 }
+void displayTasks(Node* head) {
+    Node* current = head;
+
+    while (current != nullptr) {
+        cout << "Task ID: " << current->task->getId() << endl;
+        cout << "Title: " << current->task->getTitle() << endl;
+        cout << "Course: " << current->task->getCourse() << endl;
+        cout << "Due Date: " << current->task->getDueDate() << endl;
+        cout << "Priority: " << current->task->getPriority() << endl;
+        cout << "Estimated Time: " << current->task->getEstimatedTime() << endl;
+        cout << "Completed: " << (current->task->isCompleted() ? "Yes" : "No") << endl;
+        cout << "--------------------" << endl;
+
+        current = current->next;
+    }
+}
 int main() {
     // Create a new task
     Task* task1 = new Task(1, "Finish Homework", "Math", "2023-10-01", 1, 2.5, false);
@@ -33,14 +49,8 @@ int main() {
     addTask(node1, task1);
 
     // Display task details
-    cout << "Task ID: " << node1->task->getId() << endl;
-    cout << "Title: " << node1->task->getTitle() << endl;
-    cout << "Course: " << node1->task->getCourse() << endl;
-    cout << "Due Date: " << node1->task->getDueDate() << endl;
-    cout << "Priority: " << node1->task->getPriority() << endl;
-    cout << "Estimated Time: " << node1->task->getEstimatedTime() << endl;
-    cout << "Completed: " << (node1->task->isCompleted() ? "Yes" : "No") << endl;
-
+    displayTasks(node1);
+   
     // Clean up
     delete task1;
     delete node1;
