@@ -51,5 +51,5 @@ class Task {
         void setCompleted(bool completed) {
             this->completed = completed;
         }
-}
+};
 
