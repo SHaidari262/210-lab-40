@@ -41,19 +41,57 @@ void displayTasks(Node* head) {
     }
 }
 int main() {
-    // Create a new task
-    Task* task1 = new Task(1, "Finish Homework", "Math", "2023-10-01", 1, 2.5, false);
-    
-    // Create a linked list node for the task
-    Node* node1 = nullptr;
-    addTask(node1, task1);
+    Node* head = nullptr;
 
-    // Display task details
-    displayTasks(node1);
-   
-    // Clean up
-    delete task1;
-    delete node1;
+    // Load student tasks
+    addTask(head, new Task(1, "Math Homework", "Math", "2026-12-10", 3, 2.5, false));
+
+    addTask(head, new Task(2, "Study Final Exam", "Psychology", "2026-12-11", 5, 3.0, false));
+
+    addTask(head, new Task(3, "Lab 40", "Computer Science", "2026-12-09", 5, 2.0, false));
+
+  
+    addTask(head, new Task(4, "Lab 41", "Computer Science", "2026-12-10", 5, 2.0, false));
+
+    addTask(head, new Task(5, "Lab 42", "Computer Science", "2026-12-11", 5, 3.0, false));
+
+    addTask(head, new Task(6, "Practice Speech", "Communication", "2026-12-10", 4, 1.5, false));
+
+    addTask(head, new Task(7, "Review Chapter 12", "Psychology", "2026-12-11", 3, 1.0, false));
+    addTask(head, new Task(8, "Review Notes", "Math", "2026-12-12", 3, 1.5, false));
+
+    addTask(head, new Task(9, "Write Essay", "English", "2026-12-13", 4, 2.0, false));
+    addTask(head, new Task(10, "Study Derivatives", "Math", "2026-12-14", 4, 2.0, false));
+    addTask(head, new Task(11, "Review Integrals", "Math", "2026-12-14", 4, 2.0, false));
+
+    addTask(head, new Task(12, "Practice C++", "Computer Science", "2026-12-11", 5, 2.0, false));
+
+    addTask(head, new Task(13, "Review Linked Lists", "Computer Science", "2026-12-10", 4, 1.5, false));
+
+    addTask(head, new Task(14, "Study Hash Tables", "Computer Science", "2026-12-11", 4, 2.0, false));
+
+    addTask(head, new Task(15, "Speech Reflection", "Communication", "2026-12-12", 3, 1.0, false));
+
+    addTask(head, new Task(16, "Practice Debate", "Communication", "2026-12-13", 3, 1.5, false));
+
+    addTask(head, new Task(17, "Review Chapter 13", "Psychology", "2026-12-11", 4, 2.0, false));
+
+    addTask(head, new Task(18, "Study Memory", "Psychology", "2026-12-12", 3, 1.5, false));
+
+    addTask(head, new Task(19, "Reading Assignment", "English", "2026-12-13", 3, 1.0, false));
+
+    addTask(head, new Task(20, "Grammar Practice", "English", "2026-12-14", 2, 1.0, false)); 
+    
+
+    displayTasks(head);
+
+    // Clean up memory
+    while (head != nullptr) {
+        Node* temp = head;
+        head = head->next;
+        delete temp->task;
+        delete temp;
+    }
 
     return 0;
 }
