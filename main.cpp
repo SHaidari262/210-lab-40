@@ -108,8 +108,90 @@ int main() {
 
     addTask(head, new Task(20, "Grammar Practice", "English", "2026-12-14", 2, 1.0, false)); 
 
-    removeTask(head, 5);
-    displayTasks(head);
+    
+    int choice;
+    int nextId = 21;
+
+do {
+    cout << "\n===== Student Task Manager =====" << endl;
+    cout << "1. Display all tasks" << endl;
+    cout << "2. Add task" << endl;
+    cout << "3. Remove task" << endl;
+    cout << "4. Mark completed (coming soon)" << endl;
+    cout << "5. Next urgent task (coming soon)" << endl;
+    cout << "6. Undo (coming soon)" << endl;
+    cout << "7. Search task (coming soon)" << endl;
+    cout << "8. Edit task (coming soon)" << endl;
+    cout << "9. Exit" << endl;
+    cout << "Enter your choice: ";
+
+    if (!(cin >> choice)) {
+        break;
+    }
+
+    switch (choice) {
+        case 1:
+            displayTasks(head);
+            break;
+
+        case 2: {
+    string title, course, dueDate;
+    int priority;
+    double estimatedTime;
+
+    cout << "Enter task title: ";
+    getline(cin >> ws, title);
+
+    cout << "Enter course: ";
+    getline(cin, course);
+
+    cout << "Enter due date (YYYY-MM-DD): ";
+    cin >> dueDate;
+
+    cout << "Enter priority (1-5): ";
+    cin >> priority;
+
+    cout << "Enter estimated hours: ";
+    cin >> estimatedTime;
+
+    if (!cin || priority < 1 || priority > 5 || estimatedTime < 0) {
+        cout << "Invalid task information." << endl;
+        break;
+    }
+
+    addTask(head, new Task(nextId++, title, course,
+                         dueDate, priority, estimatedTime, false));
+
+    cout << "Task added successfully." << endl;
+    break;
+}
+
+        case 3: {
+            int id;
+            cout << "Enter task ID: ";
+            if (cin >> id) {
+                removeTask(head, id);
+            }
+            break;
+        }
+
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+            cout << "Coming soon!" << endl;
+            break;
+
+        case 9:
+            cout << "Goodbye!" << endl;
+            break;
+
+        default:
+            cout << "Invalid choice." << endl;
+    }
+
+} while (choice != 9 && cin);
 
     // Clean up memory
     while (head != nullptr) {
