@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 class Task {
     private:
@@ -51,5 +52,25 @@ class Task {
         void setCompleted(bool completed) {
             this->completed = completed;
         }
-};
 
+        void setTitle(string title) {
+            this->title = title;
+        }
+
+        void setCourse(string course) {
+            this->course = course;
+        }
+
+        void setDueDate(string dueDate) {
+            this->dueDate = dueDate;
+        }
+
+        void setPriority(int priority) {
+            this->priority = priority;
+        }
+
+        void setEstimatedTime(double estimatedTime) {
+            this->estimatedTime = estimatedTime;
+        }
+
+        };
